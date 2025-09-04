@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喵星人性格测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Nunito', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #5a4b41;
+            background-color: #fff6f6;
+            padding: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffd6e7' fill-opacity='0.3' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 150, 150, 0.2);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cat-paw {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 40px;
+            color: #ff9e9e;
+        }
+        
+        .paw-1 { top: 20px; right: 40px; }
+        .paw-2 { bottom: 30px; left: 30px; }
+        .paw-3 { top: 100px; left: 20px; }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 0px #fff4f4;
+        }
+        
+        .cat-icon {
+            font-size: 3rem;
+            color: #ff9e9e;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .instructions {
+            background-color: #fff4f4;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 2px dashed #ffd6e7;
+            position: relative;
+        }
+        
+        .instructions:before {
+            content: '!';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 30px;
+            height: 30px;
+            background: #ff9e9e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .question-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.2);
+            border-left: 5px solid #ff9e9e;
+            transition: transform 0.3s;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #7a5d5d;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-text:before {
+            content: '🐾';
+            margin-right: 10px;
+        }
+        
+        .options label {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #fffafa;
+            border: 1px solid #ffd6e7;
+        }
+        
+        .options label:hover {
+            background-color: #ffeff5;
+            transform: translateX(5px);
+        }
+        
+        .options input {
+            margin-right: 10px;
+        }
+        
+        button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #ff9e9e, #ff6b8b);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+            margin-top: 20px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:before {
+            content: '🐱';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        #result {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(to bottom right, #fff4f4, #ffeef5);
+            display: none;
+            border: 2px solid #ffd6e7;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cat-result {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .cat-image {
+            font-size: 100px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .score-display {
+            font-weight: bold;
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .score-rules {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #6bb5ff;
+        }
+        
+        .score-rules h3 {
+            color: #6bb5ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .score-rules h3:before {
+            content: '📋';
+            margin-right: 10px;
+        }
+        
+        .score-rules ul {
+            padding-left: 20px;
+        }
+        
+        .score-rules li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .result-description {
+            line-height: 1.8;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cat-advice {
+            background: #fffaf0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #ffd700;
+            font-style: italic;
+        }
+        
+        .cat-advice:before {
+            content: '"';
+            font-size: 30px;
+            color: #ffd700;
+            margin-right: 5px;
+        }
+        
+        .growth-guide {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #6bb5ff;
+        }
+        
+        .growth-guide h3 {
+            color: #6bb5ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .growth-guide h3:before {
+            content: '🌟';
+            margin-right: 10px;
+        }
+        
+        .growth-guide ul {
+            padding-left: 20px;
+        }
+        
+        .growth-guide li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .animal-test {
+            background: #f9f2ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #a66dff;
+        }
+        
+        .animal-test h3 {
+            color: #a66dff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .animal-test h3:before {
+            content: '🐾';
+            margin-right: 10px;
+        }
+        
+        .animal-test p {
+            margin-bottom: 15px;
+        }
+        
+        .animal-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .animal-option {
+            padding: 10px;
+            border: 2px solid #d9c5f2;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .animal-option:hover {
+            background-color: #efe5ff;
+            transform: translateY(-3px);
+        }
+        
+        .animal-option.selected {
+            background-color: #d9c5f2;
+            border-color: #a66dff;
+        }
+        
+        .animal-results {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .animal-result {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #cc9999;
+        }
+        
+        .cat-running {
+            position: fixed;
+            bottom: 20px;
+            left: -100px;
+            font-size: 40px;
+            transition: left 10s linear;
+            z-index: 1000;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .animal-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cat-running" id="cat-running">🐱</div>
+    
+    <div class="container">
+        <span class="cat-paw paw-1">🐾</span>
+        <span class="cat-paw paw-2">🐾</span>
+        <span class="cat-paw paw-3">🐾</span>
+        
+        <header>
+            <i class="fas fa-cat cat-icon"></i>
+            <h1>喵星人性格测试</h1>
+            <p>通过选择了解你的隐藏性格特点</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>测试说明：</strong>每题只能选择一个答案，选择你第一印象的答案。完成所有题目后，系统会自动计算总分并给出分析结果，还有可爱小猫给你建议哦！</p>
+        </div>
+        
+        <form id="quiz-form">
+            <!-- 问题将由JavaScript动态生成 -->
+        </form>
+        
+        <button type="button" id="submit-btn">查看我的测试结果 🐾</button>
+        
+        <div id="result">
+            <div class="cat-result">
+                <div class="cat-image" id="cat-image">😺</div>
+                <div class="score-display" id="score-display"></div>
+            </div>
+            
+            <div class="score-rules">
+                <h3>评分规则说明</h3>
+                <ul>
+                    <li><strong>180分以上</strong> - 意志力强，头脑冷静，有较强的领导欲，事业心强</li>
+                    <li><strong>140分至179分</strong> - 聪明，性格活泼，人缘好，善于交朋友，心机较深</li>
+                    <li><strong>100分至139分</strong> - 爱幻想，思维较感性，以是否与自己投缘为标准来选择朋友</li>
+                    <li><strong>70分至99分</strong> - 好奇心强，喜欢冒险，人缘较好，事业心一般</li>
+                    <li><strong>40分至69分</strong> - 性情温良，重友谊，性格塌实稳重，但有时也比较狡黠</li>
+                    <li><strong>40分以下</strong> - 散漫，爱玩，富于幻想，聪明机灵，待人热情</li>
+                </ul>
+            </div>
+            
+            <div class="result-description" id="result-description"></div>
+            <div class="cat-advice" id="cat-advice"></div>
+            
+            <div class="growth-guide" id="growth-guide"></div>
+            
+            <div class="animal-test">
+                <h3>动物偏好测试</h3>
+                <p>请从以下动物中，依序选出你心目中最喜欢的三种：</p>
+                <div class="animal-options">
+                    <div class="animal-option" data-animal="狗">狗</div>
+                    <div class="animal-option" data-animal="熊">熊</div>
+                    <div class="animal-option" data-animal="猴子">猴子</div>
+                    <div class="animal-option" data-animal="狮子">狮子</div>
+                    <div class="animal-option" data-animal="马">马</div>
+                    <div class="animal-option" data-animal="松鼠">松鼠</div>
+                    <div class="animal-option" data-animal="羊">羊</div>
+                    <div class="animal-option" data-animal="兔子">兔子</div>
+                    <div class="animal-option" data-animal="企鹅">企鹅</div>
+                    <div class="animal-option" data-animal="猫">猫</div>
+                </div>
+                <div id="animal-selections">
+                    <p>您的选择：</p>
+                    <p>第一选择：<span id="first-choice">尚未选择</span></p>
+                    <p>第二选择：<span id="second-choice">尚未选择</span></p>
+                    <p>第三选择：<span id="third-choice">尚未选择</span></p>
+                </div>
+                <button type="button" id="animal-submit-btn" style="display:none; margin-top:15px;">查看动物测试解析</button>
+                <div class="animal-results" id="animal-results">
+                    <!-- 动物测试结果将在这里显示 -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>注：本测试仅供娱乐参考，不代表专业心理评估 | 设计：爱猫人士</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 测试数据
+            const questions = [
+                {
+                    text: "你更喜欢吃那种水果？",
+                    options: [
+                        { text: "草莓", score: 2 },
+                        { text: "苹果", score: 3 },
+                        { text: "西瓜", score: 5 },
+                        { text: "菠萝", score: 10 },
+                        { text: "橘子", score: 15 }
+                    ]
+                },
+                {
+                    text: "你平时休闲经常去的地方",
+                    options: [
+                        { text: "郊外", score: 2 },
+                        { text: "影院", score: 3 },
+                        { text: "公園", score: 5 },
+                        { text: "商场", score: 10 },
+                        { text: "酒吧", score: 15 },
+                        { text: "練歌房", score: 20 }
+                    ]
+                },
+                {
+                    text: "你认为容易吸引你的人是？",
+                    options: [
+                        { text: "有才气的人", score: 2 },
+                        { text: "依赖你的人", score: 3 },
+                        { text: "优雅的人", score: 5 },
+                        { text: "善良的人", score: 10 },
+                        { text: "性情豪放的人", score: 15 }
+                    ]
+                },
+                {
+                    text: "如果你可以成为一种动物，你希望自己是哪种？",
+                    options: [
+                        { text: "猫", score: 2 },
+                        { text: "马", score: 3 },
+                        { text: "大象", score: 5 },
+                        { text: "猴子", score: 10 },
+                        { text: "狗", score: 15 },
+                        { text: "狮子", score: 20 }
+                    ]
+                },
+                {
+                    text: "天气很热，你更愿意选择什么方式解暑？",
+                    options: [
+                        { text: "游泳", score: 5 },
+                        { text: "喝冷饮", score: 10 },
+                        { text: "开空调", score: 15 }
+                    ]
+                },
+                {
+                    text: "如果必须与一个你讨厌的动物或昆虫在一起生活，你能容忍哪一个？",
+                    options: [
+                        { text: "蛇", score: 2 },
+                        { text: "猪", score: 5 },
+                        { text: "老鼠", score: 10 },
+                        { text: "苍蝇", score: 15 }
+                    ]
+                },
+                {
+                    text: "你喜欢看哪类电影、电视剧？",
+                    options: [
+                        { text: "悬疑推理类", score: 2 },
+                        { text: "童话神话类", score: 3 },
+                        { text: "自然科学类", score: 5 },
+                        { text: "伦理道德类", score: 10 },
+                        { text: "战争枪战类", score: 15 }
+                    ]
+                },
+                {
+                    text: "以下哪个是你身边必带的物品？",
+                    options: [
+                        { text: "打火机", score: 2 },
+                        { text: "口红", score: 2 },
+                        { text: "记事本", score: 3 },
+                        { text: "纸巾", score: 5 },
+                        { text: "手机", score: 10 }
+                    ]
+                },
+                {
+                    text: "你出行时喜欢坐什么交通工具？",
+                    options: [
+                        { text: "火车", score: 2 },
+                        { text: "自行车", score: 3 },
+                        { text: "汽车", score: 5 },
+                        { text: "飞机", score: 10 },
+                        { text: "步行", score: 15 }
+                    ]
+                },
+                {
+                    text: "以下颜色你更喜欢哪种？",
+                    options: [
+                        { text: "紫", score: 2 },
+                        { text: "黑", score: 3 },
+                        { text: "蓝", score: 5 },
+                        { text: "白", score: 8 },
+                        { text: "黄", score: 12 },
+                        { text: "红", score: 15 }
+                    ]
+                },
+                {
+                    text: "下列运动中挑选一个你最喜欢的（不一定擅长）？",
+                    options: [
+                        { text: "瑜珈", score: 2 },
+                        { text: "自行车", score: 3 },
+                        { text: "乒乓球", score: 5 },
+                        { text: "拳击", score: 8 },
+                        { text: "足球", score: 10 },
+                        { text: "蹦极", score: 15 }
+                    ]
+                },
+                {
+                    text: "如果你拥有一座别墅，你认为它应当建立在哪里？",
+                    options: [
+                        { text: "湖边", score: 2 },
+                        { text: "草原", score: 3 },
+                        { text: "海边", score: 5 },
+                        { text: "森林", score: 10 },
+                        { text: "城中区", score: 15 }
+                    ]
+                },
+                {
+                    text: "你更喜欢以下哪种天气现象？",
+                    options: [
+                        { text: "雪", score: 2 },
+                        { text: "风", score: 3 },
+                        { text: "雨", score: 5 },
+                        { text: "雾", score: 10 },
+                        { text: "雷电", score: 15 }
+                    ]
+                },
+                {
+                    text: "你希望自己的窗口在一座30层大楼的第几层？",
+                    options: [
+                        { text: "七层", score: 2 },
+                        { text: "一层", score: 3 },
+                        { text: "二十三层", score: 5 },
+                        { text: "十八层", score: 10 },
+                        { text: "三十层", score: 15 }
+                    ]
+                },
+                {
+                    text: "你认为自己更喜欢在以下哪一个城市中生活？",
+                    options: [
+                        { text: "丽江", score: 1 },
+                        { text: "拉萨", score: 3 },
+                        { text: "昆明", score: 5 },
+                        { text: "西安", score: 8 },
+                        { text: "杭州", score: 10 },
+                        { text: "北京", score: 15 }
+                    ]
+                }
+            ];
+
+            const form = document.getElementById('quiz-form');
+            
+            // 动态生成问题
+            questions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card';
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${question.text}`;
+                
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                
+                question.options.forEach((option, optionIndex) => {
+                    const label = document.createElement('label');
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `q${index}`;
+                    input.value = option.score;
+                    input.required = true;
+                    
+                    const optionText = document.createTextNode(option.text);
+                    
+                    label.appendChild(input);
+                    label.appendChild(optionText);
+                    optionsDiv.appendChild(label);
+                });
+                
+                questionDiv.appendChild(questionText);
+                questionDiv.appendChild(optionsDiv);
+                form.appendChild(questionDiv);
+            });
+            
+            // 动物选择逻辑
+            const animalOptions = document.querySelectorAll('.animal-option');
+            const firstChoice = document.getElementById('first-choice');
+            const secondChoice = document.getElementById('second-choice');
+            const thirdChoice = document.getElementById('third-choice');
+            const animalSubmitBtn = document.getElementById('animal-submit-btn');
+            const animalResults = document.getElementById('animal-results');
+            
+            let selectedAnimals = [];
+            
+            animalOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const animal = this.getAttribute('data-animal');
+                    
+                    if (selectedAnimals.includes(animal)) {
+                        // 如果已选择，取消选择
+                        const index = selectedAnimals.indexOf(animal);
+                        selectedAnimals.splice(index, 1);
+                        this.classList.remove('selected');
+                    } else if (selectedAnimals.length < 3) {
+                        // 如果未满3个，添加选择
+                        selectedAnimals.push(animal);
+                        this.classList.add('selected');
+                    }
+                    
+                    // 更新显示
+                    firstChoice.textContent = selectedAnimals[0] || '尚未选择';
+                    secondChoice.textContent = selectedAnimals[1] || '尚未选择';
+                    thirdChoice.textContent = selectedAnimals[2] || '尚未选择';
+                    
+                    // 如果已选择3个，显示提交按钮
+                    if (selectedAnimals.length === 3) {
+                        animalSubmitBtn.style.display = 'block';
+                    } else {
+                        animalSubmitBtn.style.display = 'none';
+                        animalResults.style.display = 'none';
+                    }
+                });
+            });
+            
+            // 动物测试提交
+            animalSubmitBtn.addEventListener('click', function() {
+                const animalDescriptions = {
+                    '狗': '个性温和，善解人意，为朋友竭尽心力，不怕麻烦，是忠诚度极高且附富有同情心的人。为人正直，不会做出背叛朋友的事，是可以信赖的人。',
+                    '熊': '温和亲切，是可以依赖的人。心地善良，个性单纯、率直，给人平稳、宜家的印象。另外，行事谨慎。',
+                    '猴子': '幽默、容易亲近，在一起不会让人感到厌倦的人。喜欢照顾别人，头脑灵活，好奇心强。',
+                    '狮子': '有威严，在人群中特别受属目，最具有领袖气质的人。重荣誉及社会地位，有时难免偏於虚菜，因此，自尊心也很强。',
+                    '马': '带点稚气，为人爽快。即使是女性而要求特别的待遇，是一个性活泼、乾脆，在穿着上也很讲究的人。',
+                    '松鼠': '有一点孩子气，外表给人软弱的印象，实际上却是个能干且牢靠的人，不过有些三心二意。另外，崇尚自由，脑筋也很灵活。',
+                    '羊': '外表柔弱，实际上却很顽固。是个勤奋不懈努力派，以及重秩序、讲义气的人，朋友的事看得比自己还重要。',
+                    '兔子': '是个可爱、颇具魅力的人。由於这个特质，常让周遭的确人兴起想保护你的欲望。另外，个性温和优雅，很讨人喜爱。',
+                    '企鹅': '谨慎、保守、朴素型的人。有时会给人一种沉静中带点危险的感觉，对很多事都无动於衷。',
+                    '猫': '神秘、捉摸不定的人。忠於自己的步调、崇尚自由、不喜欢受束缚，而且非常自我，对很多事都抱持着既定的想法。'
+                };
+                
+                let resultsHTML = `
+                    <h4>动物偏好测试解析：</h4>
+                    <p><strong>解析：</strong></p>
+                    <p>最喜欢的动物（${selectedAnimals[0]}），代表你希望自己给别人的印象。</p>
+                    <p>排名第二的动物（${selectedAnimals[1]}），代表别人对你的看法。</p>
+                    <p>排名第三的动物（${selectedAnimals[2]}），代表你真正的样子。</p>
+                    <div class="animal-result">
+                        <h4>${selectedAnimals[0]} - 你希望给别人的印象</h4>
+                        <p>${animalDescriptions[selectedAnimals[0]]}</p>
+                    </div>
+                    <div class="animal-result">
+                        <h4>${selectedAnimals[1]} - 别人对你的看法</h4>
+                        <p>${animalDescriptions[selectedAnimals[1]]}</p>
+                    </div>
+                    <div class="animal-result">
+                        <h4>${selectedAnimals[2]} - 你真正的样子</h4>
+                        <p>${animalDescriptions[selectedAnimals[2]]}</p>
+                    </div>
+                `;
+                
+                animalResults.innerHTML = resultsHTML;
+                animalResults.style.display = 'block';
+            });
+            
+            // 提交按钮事件
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                // 检查是否所有问题都已回答
+                const allAnswered = Array.from(document.querySelectorAll('.question-card')).every((card, index) => {
+                    return document.querySelector(`input[name="q${index}"]:checked`);
+                });
+                
+                if (!allAnswered) {
+                    alert('请回答所有问题后再提交哦，喵~');
+                    return;
+                }
+                
+                // 计算总分
+                let totalScore = 0;
+                questions.forEach((_, index) => {
+                    const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                    totalScore += parseInt(selectedOption.value);
+                });
+                
+                // 显示总分
+                document.getElementById('score-display').textContent = `您的得分：${totalScore}分`;
+                
+                // 根据分数显示结果
+                const resultDescription = document.getElementById('result-description');
+                const catAdvice = document.getElementById('cat-advice');
+                const catImage = document.getElementById('cat-image');
+                const growthGuide = document.getElementById('growth-guide');
+                
+                if (totalScore >= 180) {
+                    resultDescription.textContent = "意志力强，头脑冷静，有较强的领导欲，事业心强，不达目的不罢休。外表和善，内心自做，对有利于自己的人际关系比较看重，有时显得性格急噪，咄咄逼人，得理不饶人，不利于自己时顽强抗争，不轻易认输。思维理性，对爱情和婚姻的看法很现实，对金钱的欲望一般。";
+                    catAdvice.textContent = "喵~ 你像一只威严的缅因猫，有领导力但别太强势哦！记得多给自己放松的时间，像我们猫咪一样偶尔晒晒太阳~";
+                    catImage.textContent = "😼";
+                    
+                    // 成长指南
+                    growthGuide.innerHTML = `
+                        <h3>成长指南</h3>
+                        <ul>
+                            <li>学会倾听他人意见，避免过于独断专行</li>
+                            <li>适当放下控制欲，给他人更多自主空间</li>
+                            <li>培养耐心，避免因急躁而做出错误决策</li>
+                            <li>学会妥协，不是所有事情都需要争个输赢</li>
+                            <li>注意工作与生活的平衡，避免过度劳累</li>
+                        </ul>
+                    `;
+                } else if (totalScore >= 140) {
+                    resultDescription.textContent = "聪明，性格活泼，人缘好，善于交朋友，心机较深。事业心强，渴望成功。思维较理性，崇尚爱情，但当爱情与婚姻发生冲突时会选择有利于自己的婚姻。金钱欲望强烈。";
+                    catAdvice.textContent = "喵~ 你像一只聪明的暹罗猫，机灵又活泼！但要记住，有时候简单一点会更快乐，像我们猫咪一样享受当下的美好~";
+                    catImage.textContent = "😸";
+                    
+                    // 成长指南
+                    growthGuide.innerHTML = `
+                        <h3>成长指南</h3>
+                        <ul>
+                            <li>保持真诚，避免因过于算计而失去真心朋友</li>
+                            <li>不要只看重利益，情感和人际关系同样重要</li>
+                            <li>学会分享成功，不要把所有功劳都归于自己</li>
+                            <li>避免急功近利，有些成就需要时间和耐心</li>
+                            <li>保持初心，不要被物质欲望完全主导人生</li>
+                        </ul>
+                    `;
+                } else if (totalScore >= 100) {
+                    resultDescription.textContent = "爱幻想，思维较感性，以是否与自己投缘为标准来选择朋友。性格显得较孤傲，有时较急噪，有时优柔寡断。事业心较强，喜欢有创造性的工作，不喜欢按常规办事。性格倔强，言语犀利，不善于妥协。崇尚浪漫的爱情，但想法往往不切合实际。金钱欲望一般。";
+                    catAdvice.textContent = "喵~ 你像一只优雅的布偶猫，充满梦想又有点小固执！试着更开放地接受不同意见，像我们猫咪偶尔也会接受不同的猫粮口味~";
+                    catImage.textContent = "😻";
+                    
+                    // 成长指南
+                    growthGuide.innerHTML = `
+                        <h3>成长指南</h3>
+                        <ul>
+                            <li>平衡理想与现实，避免过于脱离实际</li>
+                            <li>学会妥协和适应，不是所有事情都能按自己的想法进行</li>
+                            <li>培养耐心，避免因急躁而错过好机会</li>
+                            <li>开放心态，接纳不同性格和观点的人</li>
+                            <li>制定实际可行的计划，而不仅仅是空想</li>
+                        </ul>
+                    `;
+                } else if (totalScore >= 70) {
+                    resultDescription.textContent = "好奇心强，喜欢冒险，人缘较好。事业心一般，对待工作，随遇而安，善于妥协。善于发现有趣的事情，但耐心较差，敢于冒险，但有时较胆小。渴望浪漫的爱情，但对婚姻的要求比较现实。不善理财。";
+                    catAdvice.textContent = "喵~ 你像一只好奇的孟加拉猫，爱探索但有时缺乏耐心！试着培养一些长期爱好，像我们猫咪追激光点一样持之以恒~";
+                    catImage.textContent = "🙀";
+                    
+                    // 成长指南
+                    growthGuide.innerHTML = `
+                        <h3>成长指南</h3>
+                        <ul>
+                            <li>培养专注力，避免三分钟热度</li>
+                            <li>学会坚持，不要轻易放弃已经开始的事情</li>
+                            <li>制定财务计划，避免因不善理财而陷入困境</li>
+                            <li>在冒险前评估风险，避免不必要的损失</li>
+                            <li>建立长期目标，避免一直随波逐流</li>
+                        </ul>
+                    `;
+                } else if (totalScore >= 40) {
+                    resultDescription.textContent = "性情温良，重友谊，性格塌实稳重，但有时也比较狡黠。事业心一般，对本职工作能认真对待，但对自己专业以外事物没有太大兴趣，喜欢有规律的工作和生活，不喜欢冒险，家庭观念强，比较善于理财。";
+                    catAdvice.textContent = "喵~ 你像一只稳重的英国短毛猫，可靠又温和！偶尔尝试一点新鲜事物也不错，像我们猫咪也会尝试新的玩具~";
+                    catImage.textContent = "😽";
+                    
+                    // 成长指南
+                    growthGuide.innerHTML = `
+                        <h3>成长指南</h3>
+                        <ul>
+                            <li>适度开放自己，尝试新事物和新体验</li>
+                            <li>不要过于安于现状，适当挑战自己</li>
+                            <li>拓宽兴趣范围，发现更多生活的可能性</li>
+                            <li>学会适度冒险，人生需要一些惊喜</li>
+                            <li>保持真诚，避免因过于"狡黠"而失去信任</li>
+                        </ul>
+                    `;
+                } else {
+                    resultDescription.textContent = "散漫，爱玩，富于幻想。聪明机灵，待人热情，爱交朋友，但对朋友没有严格的选择标准。事业心较差，更善于享受生活，意志力和耐心都较差，我行我素。有较好的异性缘，但对爱情不够坚持认真，容易妥协。没有财产观。";
+                    catAdvice.textContent = "喵~ 你像一只自由的橘猫，爱玩爱享受生活！但记得有时候也需要一点规划，像我们猫咪也会为晚餐做好计划~";
+                    catImage.textContent = "😹";
+                    
+                    // 成长指南
+                    growthGuide.innerHTML = `
+                        <h3>成长指南</h3>
+                        <ul>
+                            <li>培养责任感和纪律性，避免过于散漫</li>
+                            <li>学会坚持，不要轻易放弃重要的事情</li>
+                            <li>建立财务观念，避免因无计划而陷入困境</li>
+                            <li>慎重选择朋友，避免被不良影响带偏</li>
+                            <li>设定人生目标，避免一直漫无目的地生活</li>
+                        </ul>
+                    `;
+                }
+                
+                // 显示结果区域
+                document.getElementById('result').style.display = 'block';
+                
+                // 滚动到结果区域
+                document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+                
+                // 小猫跑过动画
+                const runningCat = document.getElementById('cat-running');
+                runningCat.style.left = '-100px';
+                setTimeout(() => {
+                    runningCat.style.left = '100%';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
